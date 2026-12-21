@@ -51,6 +51,12 @@ def test_images_have_alt_text_and_true_sizes(page):
         assert Image.open(SITE / img["src"]).size == (int(img["width"]), int(img["height"])), img["src"]
 
 
+def test_images_load_straight_away_and_stay_small(page):
+    # Lazy loading left empty boxes while scrolling; the pictures are small enough without it.
+    assert all("loading" not in img for img in page.all("img"))
+    assert sum((SITE / img["src"]).stat().st_size for img in page.all("img")) < 500_000
+
+
 def test_every_project_has_a_section_and_a_code_link(page):
     links = {a["href"] for a in page.all("a")}
     ids = {a.get("id") for a in page.all("article")}
