@@ -1,6 +1,6 @@
 # Portfolio site
 
-My portfolio: what I can build for a business, and the seven projects that show it.
+My portfolio: what I can build for a business, and the eight projects that show it.
 Plain HTML and CSS, no framework and no build step, published with GitHub Pages.
 
 ![Home page](docs/home.jpg)

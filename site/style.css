@@ -48,6 +48,13 @@ article li { margin-top: 6px; }
 article li::marker { color: var(--red); }
 .lead { font-size: 20px; line-height: 1.35; margin-top: 12px; }
 .stack { color: var(--grey); font-size: 15px; }
+h4 { margin: 0; font-size: clamp(20px, 2vw, 26px); font-stretch: 112%; line-height: 1.15; }
+.race { padding: clamp(20px, 3vw, 36px); border: 1px solid var(--line); }
+.race p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; max-width: none; margin-top: 24px; }
+.race b { font-size: 20px; }
+.bar { height: 44px; margin-top: 6px; background: var(--grey); }
+.bar.ours { width: 10%; background: var(--red); }
+.race figcaption { margin-top: 24px; }
 #shipit { margin-top: 40px; scroll-margin-top: 16px; }
 
 .engineering { background: light-dark(#f0f0f0, #1b1b1b); }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mahad Abbas, Python developer</title>
-<meta name="description" content="Python developer building backends, AI tools, dashboards and automation for businesses. Seven projects with code, tests and screenshots.">
+<meta name="description" content="Python developer building backends, AI tools, dashboards and automation for businesses. Eight projects with code, tests and screenshots.">
 <meta property="og:title" content="Mahad Abbas, Python developer">
 <meta property="og:description" content="Backends, AI tools, dashboards and automation for businesses.">
 <meta property="og:type" content="website">
@@ -52,12 +52,13 @@
     <li><a href="#insightboard"><span>The sales data sits in a spreadsheet nobody reads</span><b>Business dashboard</b></a></li>
     <li><a href="#shopstack"><span>Stock and orders have outgrown spreadsheets</span><b>Custom backend or API</b></a></li>
     <li><a href="#shipit"><span>Your app breaks and customers tell you first</span><b>Deployment and monitoring</b></a></li>
+    <li><a href="#ratelimiter"><span>Bots and traffic spikes slow your site down</span><b>API protection</b></a></li>
   </ul>
 </section>
 
 <section class="band projects" id="projects">
   <div class="intro">
-    <h2>Seven projects you can look inside</h2>
+    <h2>Eight projects you can look inside</h2>
     <p>I built these to show the kind of work I do. The businesses and data in the screenshots are made up.</p>
   </div>
 
@@ -162,13 +163,37 @@
     </div>
     <img src="img/shopstack.webp" width="1385" height="840" alt="Grafana dashboard for ShopStack: API up, 0% errors, 373 orders placed, and charts of requests and response times.">
   </article>
+
+  <article id="ratelimiter">
+    <div class="text">
+      <h3>Rate limiter</h3>
+      <p class="lead">Stops any one caller from flooding an API, even when it runs on several servers.</p>
+      <ul>
+        <li>All servers share one limit, however the traffic is spread</li>
+        <li>Bigger limits for paying customers, strict ones for logins</li>
+        <li>Tells callers how long to wait before trying again</li>
+        <li>Keeps the API up if its database fails, while logins stay protected</li>
+      </ul>
+      <p class="stack">Redis, Lua, Python, FastAPI, Nginx</p>
+      <p><a href="https://github.com/mahadsheikh644-ui/ratelimiter">Rate limiter code</a></p>
+    </div>
+    <figure class="race">
+      <h4>1,000 requests at once, limit 100</h4>
+      <p>Counting in separate steps <b>1,000 allowed</b></p>
+      <div class="bar"></div>
+      <p>Counting in one step, with Lua <b>100 allowed</b></p>
+      <div class="bar ours"></div>
+      <figcaption>Measured with four programs sending requests at the same moment. When reading and
+      updating the count are separate steps, they all see room left.</figcaption>
+    </figure>
+  </article>
 </section>
 
 <section class="band engineering" id="engineering">
   <h2>For engineers and recruiters</h2>
   <p class="big">More than 200 automated tests across the projects</p>
   <dl>
-    <div><dt>Backend</dt><dd>FastAPI, Django, PostgreSQL, SQLAlchemy, Alembic, Celery, Redis</dd></div>
+    <div><dt>Backend</dt><dd>FastAPI, Django, PostgreSQL, SQLAlchemy, Alembic, Celery, Redis, Lua</dd></div>
     <div><dt>AI</dt><dd>Claude API, retrieval over documents, embeddings, structured outputs</dd></div>
     <div><dt>Data</dt><dd>Pandas, forecasting, Plotly, scraping</dd></div>
     <div><dt>DevOps</dt><dd>Docker, GitHub Actions, Nginx, Terraform, Prometheus, Grafana, Linux</dd></div>

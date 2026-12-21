@@ -10,7 +10,7 @@ from PIL import Image
 SITE = Path(__file__).resolve().parent.parent / "site"
 GITHUB = "https://github.com/mahadsheikh644-ui"
 EMAIL = "mahadsheikh644@gmail.com"
-PROJECTS = ["docuchat", "bookeasy", "invoiceai", "pricewatch", "insightboard", "shopstack"]
+PROJECTS = ["docuchat", "bookeasy", "invoiceai", "pricewatch", "insightboard", "shopstack", "ratelimiter"]
 
 
 class Page(HTMLParser):
