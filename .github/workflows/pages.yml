@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 jobs:
   test:
@@ -19,10 +20,12 @@ jobs:
       - run: curl -fsS http://localhost:8505/ | grep -q "Mahad Abbas"
 
   publish:
-    if: github.event_name == 'push'
+    # GitHub Pages needs a public repository on the free plan, so skip this while it's private.
+    if: github.event_name != 'pull_request' && !github.event.repository.private
     needs: test
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:

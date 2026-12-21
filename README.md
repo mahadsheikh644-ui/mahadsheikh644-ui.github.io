@@ -40,8 +40,9 @@ pytest
 
 1. Make the project repositories public first. Until then, their "code" links show a 404 page to
    everyone else.
-2. Push this folder to a public repository named `mahadsheikh644-ui.github.io`.
-3. In its settings, under Pages, set the source to **GitHub Actions**, then re-run the workflow.
+2. Make this repository public too. While it's private, the publish step is skipped.
+3. In its settings, under Pages, set the source to **GitHub Actions**. Then open the Actions tab,
+   choose **Test and publish** and click **Run workflow**.
    The site appears at https://mahadsheikh644-ui.github.io.
 
 ## What I can build for you
