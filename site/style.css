@@ -58,6 +58,7 @@ dt { font-weight: 700; }
 dd { margin: 0; }
 
 footer { background: var(--red); color: #fff; }
+footer a { color: #fff; }
 footer .button { background: #fff; color: #000; }
 footer .button:hover { background: #000; color: #fff; }
 footer .button:focus-visible { outline-color: #fff; }

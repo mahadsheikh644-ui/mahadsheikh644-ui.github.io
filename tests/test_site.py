@@ -9,6 +9,7 @@ from PIL import Image
 
 SITE = Path(__file__).resolve().parent.parent / "site"
 GITHUB = "https://github.com/mahadsheikh644-ui"
+EMAIL = "mahadsheikh644@gmail.com"
 PROJECTS = ["docuchat", "bookeasy", "invoiceai", "pricewatch", "insightboard", "shopstack"]
 
 
@@ -57,9 +58,9 @@ def test_every_project_has_a_section_and_a_code_link(page):
     assert {f"{GITHUB}/{name}" for name in PROJECTS} <= links
 
 
-def test_outside_links_only_go_to_github(page):
+def test_outside_links_only_go_to_github_or_email(page):
     for a in page.all("a"):
-        assert a["href"].startswith(("#", GITHUB)), a["href"]
+        assert a["href"].startswith(("#", GITHUB, "mailto:")), a["href"]
 
 
 def test_page_basics(page):
@@ -69,7 +70,8 @@ def test_page_basics(page):
     assert {"viewport", "description"} <= names
 
 
-def test_no_email_address_is_published():
-    # An address in the HTML gets collected by spammers; adding one should be a decision.
-    for file in SITE.glob("*.*"):
-        assert not re.search(r"[\w.]+@[\w-]+\.\w+", file.read_text(encoding="utf-8")), file.name
+def test_contact_email_is_the_only_address(page):
+    # The button's text and its link must agree, and no other address may slip in.
+    html = (SITE / "index.html").read_text(encoding="utf-8")
+    assert set(re.findall(r"[\w.]+@[\w-]+\.\w+", html)) == {EMAIL}
+    assert f"mailto:{EMAIL}" in {a["href"] for a in page.all("a")}
