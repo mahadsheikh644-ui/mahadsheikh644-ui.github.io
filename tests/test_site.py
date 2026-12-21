@@ -1,0 +1,75 @@
+"""Checks the site's HTML: every link, anchor and picture must be right."""
+
+import re
+from html.parser import HTMLParser
+from pathlib import Path
+
+import pytest
+from PIL import Image
+
+SITE = Path(__file__).resolve().parent.parent / "site"
+GITHUB = "https://github.com/mahadsheikh644-ui"
+PROJECTS = ["docuchat", "bookeasy", "invoiceai", "pricewatch", "insightboard", "shopstack"]
+
+
+class Page(HTMLParser):
+    def __init__(self, html: str):
+        super().__init__()
+        self.tags: list[tuple[str, dict]] = []
+        self.feed(html)
+
+    def handle_starttag(self, tag, attrs):
+        self.tags.append((tag, dict(attrs)))
+
+    def all(self, tag: str) -> list[dict]:
+        return [attrs for name, attrs in self.tags if name == tag]
+
+
+@pytest.fixture(scope="module")
+def page():
+    return Page((SITE / "index.html").read_text(encoding="utf-8"))
+
+
+def test_ids_are_unique_and_anchors_exist(page):
+    ids = [attrs["id"] for _, attrs in page.tags if "id" in attrs]
+    assert len(ids) == len(set(ids))
+    anchors = {a["href"][1:] for a in page.all("a") if a["href"].startswith("#")}
+    assert anchors <= set(ids)
+
+
+def test_local_files_exist(page):
+    files = [i["src"] for i in page.all("img")] + [l["href"] for l in page.all("link")]
+    for name in files:
+        if not name.startswith("https://"):
+            assert (SITE / name).is_file(), name
+
+
+def test_images_have_alt_text_and_true_sizes(page):
+    for img in page.all("img"):
+        assert len(img["alt"]) > 20, img["src"]
+        assert Image.open(SITE / img["src"]).size == (int(img["width"]), int(img["height"])), img["src"]
+
+
+def test_every_project_has_a_section_and_a_code_link(page):
+    links = {a["href"] for a in page.all("a")}
+    ids = {a.get("id") for a in page.all("article")}
+    assert ids == set(PROJECTS)
+    assert {f"{GITHUB}/{name}" for name in PROJECTS} <= links
+
+
+def test_outside_links_only_go_to_github(page):
+    for a in page.all("a"):
+        assert a["href"].startswith(("#", GITHUB)), a["href"]
+
+
+def test_page_basics(page):
+    assert len(page.all("h1")) == 1
+    assert page.all("html")[0]["lang"] == "en"
+    names = {m.get("name") for m in page.all("meta")}
+    assert {"viewport", "description"} <= names
+
+
+def test_no_email_address_is_published():
+    # An address in the HTML gets collected by spammers; adding one should be a decision.
+    for file in SITE.glob("*.*"):
+        assert not re.search(r"[\w.]+@[\w-]+\.\w+", file.read_text(encoding="utf-8")), file.name
